@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMGRV - Travel, Visa, Real Estate & Fashion</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+body{margin:0;font-family:Arial;background:#0A1A33;color:white}
+header{background:#0A1A33;padding:20px;text-align:center;border-bottom:3px solid #C9A227}
+h1{color:#C9A227;margin:0;font-size:34px;letter-spacing:2px}
+.sub{color:#ddd;font-size:13px}
+.hero{padding:25px;text-align:center}
+.hero h2{color:#C9A227}
+.btn{background:#C9A227;color:#0A1A33;border:none;padding:14px 22px;border-radius:8px;font-weight:bold;font-size:15px;cursor:pointer;width:90%;max-width:420px;margin:8px}
+.section{background:white;color:#222;margin:14px;border-radius:12px;padding:20px}
+.section h3{color:#0A1A33;margin-top:0}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.card{border:1px solid #ddd;border-radius:10px;padding:15px;margin:10px 0}
+.price{font-weight:bold;color:#0A1A33}
+footer{text-align:center;padding:20px;font-size:13px;color:#ccc}
+footer a{color:#C9A227;text-decoration:none}
+.badge{background:#C9A227;color:#0A1A33;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+<h1>OMGRV</h1>
+<div class="sub">Olukhadesh Multi Global Resources Venture</div>
+<div class="sub">CAC Registered Nigeria | Travel, Visa, Ticketing, Real Estate, Abaya & Jalabiya</div>
+</header>
+
+<div class="hero">
+<h2>One Company. All Your Needs.</h2>
+<p>Verified Travel, Visa, Ticketing, Real Estate, Abaya & Jalabiya.<br>Pay securely with Pi.</p>
+<button class="btn" onclick="login()">Connect Pi Wallet</button>
+<p id="user">Not connected</p>
+</div>
+
+<div class="section">
+<h3>✈️ Travel & Tours</h3>
+<p>Egypt Tours, Nigeria Tours, Dubai, Umrah Packages, Group Tours.</p>
+<div class="card"><b>Cairo Tour - Egypt</b><br><span>5 Days | Hotel + Tour Guide | Pyramids + Nile</span><br><span class="price">Price on Request</span><br><button class="btn" onclick="enquire('Cairo Tour')">Enquire - Pay 0.001 Pi</button></div>
+<div class="card"><b>Dubai Tour Package</b><br><span>5 Days | Hotel + Visa Support</span><br><span class="price">Price on Request</span><br><button class="btn" onclick="enquire('Dubai Tour')">Enquire - Pay 0.001 Pi</button></div>
+</div>
+
+<div class="section">
+<h3>🛂 Visa Processing</h3>
+<p>Egypt Visa, Dubai Visa, Turkey Visa, UK / US Guidance. We check documents before payment.</p>
+<input id="vName" placeholder="Your Full Name">
+<input id="vCountry" placeholder="Visa Country - e.g. Egypt">
+<select id="vType"><option>Tourist Visa</option><option>Business Visa</option><option>Student Visa</option><option>Work Visa</option></select>
+<button class="btn" onclick="visaRequest()">Request Visa Consultation</button>
+<p id="visaMsg"></p>
+</div>
+
+<div class="section">
+<h3>🎟️ Ticketing</h3>
+<p>Flight, Bus, Event Tickets. Price confirmed on WhatsApp before payment.</p>
+<input id="tFrom" placeholder="From - e.g. Lagos">
+<input id="tTo" placeholder="To - e.g. Cairo">
+<input id="tDate" type="date">
+<button class="btn" onclick="ticketRequest()">Request Ticket Quote</button>
+<p id="ticketMsg"></p>
+</div>
+
+<div class="section">
+<h3>🏠 Real Estate</h3>
+<div class="card"><b>Plot of Land - Ibeju-Lekki, Lagos</b><br><span>600sqm | Dry Land | C of O</span><br><button class="btn" onclick="enquire('Ibeju-Lekki Land')">Enquire - Pay 0.001 Pi</button></div>
+<div class="card"><b>3 Bedroom Flat - Lekki, Lagos</b><br><span>Annual Rent | Water + Security</span><br><button class="btn" onclick="enquire('3 Bedroom Lekki')">Enquire - Pay 0.001 Pi</button></div>
+<div class="card"><b>Apartment - Cairo, Egypt</b><br><span>2 Bedroom | Furnished</span><br><button class="btn" onclick="enquire('Apartment Cairo')">Enquire - Pay 0.001 Pi</button></div>
+</div>
+
+<div class="section">
+<h3>👗 Abaya & Jalabiya - By Shaina of Cairo</h3>
+<p>Authentic luxury Egyptian Abayas & Jalabiya. Powered by our fashion brand <b>Shaina of Cairo</b>.</p>
+<div class="card"><b>Shaina Abaya - Emerald Green</b><br><span>Code 1053 | Sizes L, XL, 2XL, 3XL</span><br><button class="btn" onclick="enquire('Shaina Abaya Emerald')">Enquire - Pay 0.001 Pi</button></div>
+<div class="card"><b>Men Jalabiya - White Premium</b><br><span>Premium Egyptian Cotton</span><br><button class="btn" onclick="enquire('Men Jalabiya White')">Enquire - Pay 0.001 Pi</button></div>
+<p>Visit our fashion app: <b>shainaofcairo.pi</b></p>
+</div>
+
+<div class="section">
+<h3>About OMGRV</h3>
+<p><span class="badge">CAC REGISTERED</span></p>
+<p>OMGRV - Olukhadesh Multi Global Resources Venture is a CAC-registered Nigerian company. All services are verified. No fake listings. No fake visas. Every property, ticket and visa is checked before payment.</p>
+<p><b>Contact:</b> Via Pi App Profile / WhatsApp</p>
+</div>
+
+<footer>
+<a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a><br>
+© 2026 OMGRV. All Rights Reserved.
+</footer>
+
+<script>
+window.Pi.init({version:"2.0", sandbox:false});
+async function login(){
+  try{
+    const auth = await window.Pi.authenticate(['username','payments'], onIncomplete);
+    document.getElementById('user').innerText = "Welcome @" + auth.user.username;
+    alert("Welcome @" + auth.user.username);
+  }catch(e){ alert("Login failed: " + e.message); }
+}
+function onIncomplete(p){ console.log(p); }
+function visaRequest(){
+  const n=document.getElementById('vName').value;
+  const c=document.getElementById('vCountry').value;
+  if(!n||!c){ alert("Fill Name and Visa Country"); return; }
+  document.getElementById('visaMsg').innerText = "Visa consultation request received for " + c + ". We will contact you for documents.";
+  alert("Visa request sent.");
+}
+function ticketRequest(){
+  const f=document.getElementById('tFrom').value;
+  const t=document.getElementById('tTo').value;
+  if(!f||!t){ alert("Fill From and To"); return; }
+  document.getElementById('ticketMsg').innerText = "Ticket quote request: " + f + " to " + t + ". We will confirm price.";
+  alert("Ticket request sent.");
+}
+async function enquire(title){
+  try{
+    await window.Pi.createPayment({amount:0.001, memo:"OMGRV Enquiry: "+title, metadata:{title:title}}, {
+      onReadyForServerApproval:(id)=>{ console.log(id); },
+      onReadyForServerCompletion:(id,tx)=>{ console.log(id,tx); },
+      onCancel:()=>{ alert("Payment cancelled"); },
+      onError:(e)=>{ alert("Error: "+e.message); }
+    });
+    alert("Enquiry sent for "+title);
+  }catch(e){ alert("Payment failed: "+e.message); }
+}
+</script>
+</body>
+</html>
